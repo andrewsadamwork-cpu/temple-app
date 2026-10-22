@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temple — Privacy policy</title>
+<meta name="description" content="How Temple handles your training data: on your phone by default, with no analytics, advertising or tracking.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --ink: #15181d;
+    --muted: #5b6472;
+    --line: #e4e7ee;
+    --page: #ffffff;
+    --accent: #2f5d50;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #eef1f6;
+      --muted: #a2abb9;
+      --line: #2a2f38;
+      --page: #14171c;
+      --accent: #8fc3b2;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 56px 20px 72px; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 28px; }
+  .kicker {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 10px;
+  }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.4px; }
+  .updated { color: var(--muted); font-size: 13.5px; margin: 0; }
+  h2 { font-size: 17px; margin: 34px 0 8px; letter-spacing: -0.2px; }
+  p { margin: 0 0 12px; color: var(--ink); }
+  a { color: var(--accent); }
+  footer {
+    margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 13.5px;
+  }
+  footer p { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="kicker">Temple</p>
+    <h1>Privacy policy</h1>
+    <p class="updated">Last updated: 4 October 2026</p>
+  </header>
+    <p>Temple is a training app. It is built so that your training stays on your phone, and so that nothing leaves it unless you ask for that.</p>
+    <p>This is the same text the app shows under You → Privacy.</p>
+    <h2>What Temple keeps on your phone</h2>
+    <p>Everything, by default. Your name, date of birth, sex, the answers you gave when you set up, your program, your training maxes, every session you log, your body composition entries, and any demo clips you film.</p>
+    <p>That data sits in Temple's own storage on the device. Deleting the app deletes it.</p>
+    <h2>What happens when you make an account</h2>
+    <p>An account is optional. Temple works without one, and nothing is backed up until you sign in.</p>
+    <p>You sign in with Apple, which tells us an account identifier and whatever name and email address you choose to share. Apple's Hide My Email is supported, and Temple never sees your Apple password.</p>
+    <p>Once you are signed in, Temple backs up your profile, your logged sessions, your body composition entries, and any body composition scan sheets you photograph. Backups are stored on Supabase, which hosts the database and file storage, and they are readable only by your own account.</p>
+    <p>Demo clips you film are not backed up. They stay on the phone.</p>
+    <h2>Apple Health</h2>
+    <p>If you allow it, Temple reads your most recent weight, height and body fat from Apple Health so you do not have to type them in, and writes your finished workouts and body measurements back.</p>
+    <p>Apple Health data is governed by your own permissions, which you can change at any time in the Health app. Temple does not send Apple Health data anywhere except as part of your own backup, when you are signed in.</p>
+    <h2>Eden</h2>
+    <p>Eden is the assistant in the app.</p>
+    <p>On the phone, Eden answers from a small model that runs on the device. Nothing is sent anywhere.</p>
+    <p>If you turn on the fuller version, what you ask and a summary of your training context — your program, recent sessions and the numbers Eden needs to answer — is sent to Anthropic's Claude API through Temple's own server, and the answer is streamed back. Temple does not keep a copy of those conversations, and they are not used to train models.</p>
+    <p>Eden also keeps short notes about you, so a conversation does not start from nothing every time: a niggle you mentioned, something you are training for, the weeks you cannot get to a gym. She is told to keep only what she could not work out from your training itself. They are kept on your phone like everything else, go with your backup if you have an account, and are sent with your question when you use the fuller version. You can read every one of them and delete any of them under You, and deleting your account deletes them with it.</p>
+    <p>Nothing is sent to Eden while the fuller version is off. If you use the microphone to talk to Eden, speech is turned into text using Apple's speech recognition.</p>
+    <h2>Research</h2>
+    <p>The research tab reads open-access papers from Europe PMC, which is run by the European Bioinformatics Institute and indexes PubMed. When you open that tab or search it, the search terms go to them so they can answer. Nothing about you goes with it: no account, no name, no training. Opening a paper hands you over to PubMed Central, whose own terms then apply.</p>
+    <h2>What Temple does not do</h2>
+    <p>Temple has no analytics, no advertising, no trackers and no third-party software development kits of that kind. Nothing about your use of the app is reported anywhere, and your data is never sold or shared for advertising.</p>
+    <h2>Deleting your data</h2>
+    <p>You can delete your account from You → Account → Delete account. That deletes the account and everything backed up to it, including the scan sheet images. It does not touch the copy on your phone.</p>
+    <p>To remove the copy on your phone, delete the app.</p>
+    <p>If you want anything else removed, write to the contact address below and say what you want deleted.</p>
+    <h2>Children</h2>
+    <p>Temple is not for children under 13, and asks for a date of birth at setup for that reason. If you believe a child under 13 has given us data, write to the contact address and it will be deleted.</p>
+    <h2>Changes</h2>
+    <p>If this policy changes in a way that affects what is collected or where it goes, the app will say so rather than quietly updating this page. The date at the top is the last time it changed.</p>
+    <h2>Contact</h2>
+    <p>Questions about privacy, or a request to delete something: <a href="mailto:andrewsadamwork@gmail.com">andrewsadamwork@gmail.com</a></p>
+    <h2>Support</h2>
+    <p>Questions about the app, a problem to report, or anything you want deleted: <a href="mailto:andrewsadamwork@gmail.com">andrewsadamwork@gmail.com</a>.</p>
+  <footer>
+    <p>Temple is a strength and conditioning app for iPhone. It is training guidance, not medical advice: it is not a substitute for care from a doctor or physiotherapist, and if a clinician is guiding your rehab, their instructions come first.</p>
+  </footer>
+</main>
+</body>
+</html>
