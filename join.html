@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Join on Temple</title>
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --ink: #121826;
+    --muted: #5d6475;
+    --line: #e4e7ee;
+    --fill: #f3f5f9;
+    --accent: #2f5bd3;
+    --accent-ink: #ffffff;
+    --bg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #f1f3f8;
+      --muted: #a3aabb;
+      --line: #2a2f3b;
+      --fill: #1b1f29;
+      --accent: #6d8ff0;
+      --accent-ink: #0b0e14;
+      --bg: #0f1218;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 48px 16px 40px;
+    display: flex;
+    justify-content: center;
+  }
+  main { width: 100%; max-width: 420px; text-align: center; }
+  .mark {
+    width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 18px;
+    background: linear-gradient(140deg, #4f7cf0, #1f3fa8);
+  }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.3px; }
+  p { color: var(--muted); margin: 0; }
+  .code {
+    margin: 26px 0 18px; padding: 18px 0; border-radius: 18px;
+    background: var(--fill); border: 1px solid var(--line);
+    font-size: 34px; font-weight: 700; letter-spacing: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .button {
+    display: block; width: 100%; padding: 16px; border-radius: 16px; border: 0;
+    font-family: inherit; font-size: 17px; font-weight: 600; line-height: 1.2;
+    text-decoration: none; cursor: pointer;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  .button.quiet { background: var(--fill); color: var(--accent); margin-top: 10px; border: 1px solid var(--line); }
+  .steps { text-align: left; margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .steps h2 { font-size: 15px; margin: 0 0 8px; }
+  .steps ol { margin: 0; padding-left: 20px; color: var(--muted); }
+  .steps li { margin: 4px 0; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <div class="mark" aria-hidden="true"></div>
+  <h1 id="title">You're invited to Temple</h1>
+  <p id="lead">Open Temple to connect. Your code is filled in for you.</p>
+
+  <div class="code" id="code" aria-label="Your code">——</div>
+
+  <a class="button" id="open" href="#">Open in Temple</a>
+  <button class="button quiet" id="copy" type="button">Copy code</button>
+  <a class="button quiet hidden" id="install" href="#">Get Temple</a>
+
+  <section class="steps">
+    <h2>Don't have Temple yet?</h2>
+    <ol>
+      <li>Install Temple and open it once to set up.</li>
+      <li>Come back to this page and tap <strong>Open in Temple</strong>.</li>
+      <li>Or type the code above into Temple: You → Coaching → Have a coach?</li>
+    </ol>
+  </section>
+</main>
+<script>
+  // Where to install Temple from. Paste the TestFlight public link or the
+  // App Store link here and a "Get Temple" button appears.
+  var INSTALL_URL = "";
+
+  var params = new URLSearchParams(window.location.search);
+  var code = (params.get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+  var from = (params.get("from") || "").trim().slice(0, 40);
+
+  var codeEl = document.getElementById("code");
+  var open = document.getElementById("open");
+  var copy = document.getElementById("copy");
+
+  if (code.length >= 4) {
+    codeEl.textContent = code.length === 6 ? code.slice(0, 4) + " " + code.slice(4) : code;
+    var link = "templeapp://join?code=" + encodeURIComponent(code);
+    if (from) link += "&from=" + encodeURIComponent(from);
+    open.href = link;
+  } else {
+    codeEl.textContent = "No code";
+    open.classList.add("hidden");
+    copy.classList.add("hidden");
+    document.getElementById("lead").textContent = "This link is missing its code. Ask for the invite again.";
+  }
+
+  if (from) {
+    document.getElementById("title").textContent = from + " invited you to Temple";
+  }
+
+  copy.addEventListener("click", function () {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(code).then(function () {
+      copy.textContent = "Copied";
+      setTimeout(function () { copy.textContent = "Copy code"; }, 1600);
+    });
+  });
+
+  if (INSTALL_URL) {
+    var install = document.getElementById("install");
+    install.href = INSTALL_URL;
+    install.classList.remove("hidden");
+  }
+</script>
+</body>
+</html>
